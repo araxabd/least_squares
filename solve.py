@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def linear_least_squares(xlist, ylist):
+def linear_ls(xlist, ylist):
     n = len(xlist)
     A = np.array([
         [n, np.sum(xlist)],

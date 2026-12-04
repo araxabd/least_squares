@@ -2,7 +2,7 @@ import csv
 import numpy as np
 import matplotlib.pyplot as plt
 # .
-from linear import linear_least_squares
+from solve import linear_ls
 
 xlist = []
 ylist = []
@@ -20,7 +20,7 @@ xlist = np.array(xlist)
 ylist = np.array(ylist)
 plt.scatter(xlist, ylist, label="Original data")
 x_fit = np.linspace(min(xlist), max(xlist), 200)
-a0, a1 = linear_least_squares(xlist, ylist)
+a0, a1 = linear_ls(xlist, ylist)
 y_fit = a0 + a1 * x_fit
 
 plt.plot(x_fit, y_fit, color="red", label="Least Squares")
