@@ -15,7 +15,7 @@ plt.plot(x_fit, y_fit, color="red", label="degree 1")
 
 a0, a1, a2 = degree2_ls(xlist, ylist)
 y_fit = a0 + a1 * x_fit + a2 * (x_fit**2)
-plt.plot(x_fit, y_fit, color="blue", label="degree 2")
+plt.plot(x_fit, y_fit, color="purple", label="degree 2")
 
 a0, a1, a2, a3 = degree3_ls(xlist, ylist)
 y_fit = a0 + a1*x_fit + a2*(x_fit**2) + a3*(x_fit**3)
