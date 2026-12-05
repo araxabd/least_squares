@@ -1,21 +1,7 @@
 import csv
 import numpy as np
 from solve import linear_ls, degree2_ls, degree3_ls
-
-xlist = []
-ylist = []
-
-with open("./dataset.csv", newline="") as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        xlist.append(row['date'])
-        ylist.append(row['value'])
-
-
-xlist = [int(i[-2:]) for i in xlist]
-xlist = np.array(xlist)
-ylist = [float(i) for i in ylist]
-ylist = np.array(ylist)
+from data import xlist, ylist
 
 d = input("degree [1,2,3]: ")
 t = input("time [distance with the last day of 2026 October by days]: ")
