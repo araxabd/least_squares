@@ -1,13 +1,15 @@
 import csv
 import numpy as np
+from datetime import datetime
 from solve import linear_ls, degree2_ls, degree3_ls
 from data import xlist, ylist
 
 d = input("degree [1,2,3]: ")
-t = input("time [distance with the last day of 2026 October by days]: ")
+t = input("time [Y-m-d]: ")
+base_date = datetime.strptime("2026-11-1", "%Y-%m-%d")
 try:
     d = int(d)
-    t = int(t)
+    t = (datetime.strptime(t, "%Y-%m-%d") - base_date).days + 1
     if d == 1:
         a0, a1 = linear_ls(xlist, ylist)
         print(a0 + a1*t)
